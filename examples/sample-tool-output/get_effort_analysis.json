@@ -1,0 +1,57 @@
+{
+  "tool": "get_effort_analysis",
+  "arguments": {
+    "limit": 5
+  },
+  "result": {
+    "rows": [
+      {
+        "movement": "Barbell Bench Press",
+        "set_count": 201,
+        "avg_struggling_score": 0.6,
+        "avg_reps_in_reserve": 2.29,
+        "avg_range_of_motion": 89.74,
+        "avg_peak_power": 331.14,
+        "avg_time_under_tension": 30.26
+      },
+      {
+        "movement": "Barbell Bent Over Row",
+        "set_count": 193,
+        "avg_struggling_score": 0.6,
+        "avg_reps_in_reserve": 2.21,
+        "avg_range_of_motion": 90.28,
+        "avg_peak_power": 320.6,
+        "avg_time_under_tension": 30.23
+      },
+      {
+        "movement": "Barbell Front Squat",
+        "set_count": 139,
+        "avg_struggling_score": 0.6,
+        "avg_reps_in_reserve": 2.26,
+        "avg_range_of_motion": 90.65,
+        "avg_peak_power": 327.97,
+        "avg_time_under_tension": 30.94
+      },
+      {
+        "movement": "Seated Lat Pulldown",
+        "set_count": 134,
+        "avg_struggling_score": 0.59,
+        "avg_reps_in_reserve": 2.42,
+        "avg_range_of_motion": 89.51,
+        "avg_peak_power": 309.94,
+        "avg_time_under_tension": 29.6
+      },
+      {
+        "movement": "Hammer Curl",
+        "set_count": 134,
+        "avg_struggling_score": 0.6,
+        "avg_reps_in_reserve": 2.3,
+        "avg_range_of_motion": 90.13,
+        "avg_peak_power": 331.6,
+        "avg_time_under_tension": 29.72
+      }
+    ],
+    "row_count": 18,
+    "message": "Showing 10 of 18 rows in text content. Full rows are available in structuredContent."
+  }
+}

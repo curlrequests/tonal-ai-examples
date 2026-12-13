@@ -1,0 +1,23 @@
+{
+  "tool": "get_training_summary",
+  "arguments": {},
+  "result": {
+    "rows": [
+      {
+        "workout_count": 99,
+        "first_workout": "2026-06-16T17:59:06.838Z",
+        "last_workout": "2026-12-11T18:59:06.839Z",
+        "total_volume": 1057473,
+        "total_duration": 296245,
+        "total_reps": 17900,
+        "total_sets": 1984,
+        "completed_workouts": 99,
+        "streak_weeks": 26,
+        "max_streak_weeks": 26,
+        "strength_score": 526
+      }
+    ],
+    "row_count": 1,
+    "message": "Training summary for the selected range."
+  }
+}

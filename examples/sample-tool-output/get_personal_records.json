@@ -1,0 +1,66 @@
+{
+  "tool": "get_personal_records",
+  "arguments": {
+    "limit": 5
+  },
+  "result": {
+    "rows": [
+      {
+        "movement": "Goblet Squat",
+        "date": "2026-12-10T18:59:06.839Z",
+        "workout_id": "demo-workout-98",
+        "workout_name": "Lower Body Strength",
+        "muscle_groups": [
+          "Quads",
+          "Glutes"
+        ],
+        "accessory": "Handles",
+        "volume": 1499,
+        "reps": 29,
+        "set_count": 3,
+        "max_prescribed_weight": 53,
+        "max_intra_set_weight": 53,
+        "type": "1rm",
+        "one_rep_max_pr": 71.4
+      },
+      {
+        "movement": "Barbell Deadlift",
+        "date": "2026-12-09T18:59:06.839Z",
+        "workout_id": "demo-workout-97",
+        "workout_name": "Upper Body Pull",
+        "muscle_groups": [
+          "Back",
+          "Hamstrings"
+        ],
+        "accessory": "Bar",
+        "volume": 6190,
+        "reps": 39,
+        "set_count": 5,
+        "max_prescribed_weight": 85,
+        "max_intra_set_weight": 85,
+        "type": "prescribed_weight",
+        "prescribed_weight_pr": 85
+      },
+      {
+        "movement": "Barbell Deadlift",
+        "date": "2026-12-09T18:59:06.839Z",
+        "workout_id": "demo-workout-97",
+        "workout_name": "Upper Body Pull",
+        "muscle_groups": [
+          "Back",
+          "Hamstrings"
+        ],
+        "accessory": "Bar",
+        "volume": 6190,
+        "reps": 39,
+        "set_count": 5,
+        "max_prescribed_weight": 85,
+        "max_intra_set_weight": 85,
+        "type": "peak_weight",
+        "peak_weight_pr": 85
+      }
+    ],
+    "row_count": 5,
+    "message": null
+  }
+}

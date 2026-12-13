@@ -1,0 +1,1181 @@
+[
+  {
+    "name": "search",
+    "title": "Search training data",
+    "description": "Search the user's latest re:tone upload for workouts, movements, personal records, programs, strength scores, and training summaries. Use fetch with a returned id for details.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Natural language search query, for example bench press progress or latest leg workouts."
+        }
+      },
+      "required": [
+        "query"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Search training data"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "fetch",
+    "title": "Fetch a training record",
+    "description": "Fetch one compact re:tone document by id from the search results. Direct MCP clients can pass cursor when metadata.next_cursor is returned. Some app registries expose fetch as id-only; use fetch_page there.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id returned by the search tool. UUID-based ids from structured tools are also accepted with the matching prefix, for example program:<uuid>."
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional character cursor returned by metadata.next_cursor."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Fetch a training record"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "fetch_page",
+    "title": "Fetch more of a training record",
+    "description": "Fetch one compact re:tone document by id and optional character cursor. Use this when fetch metadata.next_cursor is non-null and your client schema does not expose cursor on the standard fetch tool.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string",
+          "minLength": 1,
+          "description": "The id returned by the search tool. UUID-based ids from structured tools are also accepted with the matching prefix, for example program:<uuid>."
+        },
+        "cursor": {
+          "type": "integer",
+          "minimum": 0,
+          "description": "Optional character cursor returned by metadata.next_cursor."
+        }
+      },
+      "required": [
+        "id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Fetch more of a training record"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_training_summary",
+    "title": "Training summary",
+    "description": "Summarize workout count, volume in pounds, duration in seconds, reps, date coverage, week streak, and Tonal strength score for the latest re:tone upload.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-01."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-31."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Training summary"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_workout_history",
+    "title": "Workout history",
+    "description": "List compact workout rows from the latest re:tone upload. Duration fields are seconds; volume is Tonal-reported pounds. Use get_workout_detail for set-level metrics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-01."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-31."
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "default": 20
+        },
+        "workout_type": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact, case-insensitive workout type/type_code. Available values are returned in diagnostics.available_workout_types; common values include PT, PROGRAM, CUSTOM, Program, Custom, and Personal Training."
+        },
+        "program_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Case-insensitive program-name substring. Leading/trailing whitespace is ignored."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Workout history"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_workout_detail",
+    "title": "Workout detail",
+    "description": "Return one workout with movements and set-level Tonal metrics. Durations are seconds, volume is pounds, peak power is watts, concentric work is joules, ROM is percent/inches, and time under tension is seconds.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "Workout UUID from get_workout_history, search/fetch metadata, or a structured tool row."
+        }
+      },
+      "required": [
+        "workout_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Workout detail"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_strength_score_history",
+    "title": "Strength score history",
+    "description": "Return recent Tonal strength score history rows. Dates are filterable with YYYY-MM-DD; use limit for context control.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-01."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-31."
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 500,
+          "default": 100
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Strength score history"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_movement_progression",
+    "title": "Movement progression",
+    "description": "Return exact movement-name progression by workout date with volume, reps, sets, prescribed weight, intra-set peak weight, Epley one-rep max, and one-rep-max delta from the previous matching workout. accessory is the accessory used by that movement in that specific workout. Use search first to find exact movement names.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "movement_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact movement name, case-insensitive. Partial names are not matched. Omit this field for latest rows across all movements; empty strings are rejected."
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "default": 50
+        },
+        "order": {
+          "type": "string",
+          "enum": [
+            "asc",
+            "desc"
+          ],
+          "description": "Sort order for returned rows after selecting the latest matching rows. Defaults to desc, matching other history tools."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Movement progression"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_personal_records",
+    "title": "Personal records",
+    "description": "Return personal record events computed from workouts with explicit metric fields. prescribed_weight is the displayed set load; peak_weight is Tonal's intra-set peak load from Spotter/dynamic modes; 1rm is an Epley estimate from intra-set peak load and reps.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "movement_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact movement name, case-insensitive. Partial names are not matched. Empty strings are rejected."
+        },
+        "type": {
+          "type": "string",
+          "enum": [
+            "prescribed_weight",
+            "peak_weight",
+            "1rm",
+            "weight"
+          ],
+          "description": "Record type enum: prescribed_weight, peak_weight, or 1rm. weight is accepted as a backwards-compatible alias for prescribed_weight."
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "default": 50
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Personal records"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_program_progress",
+    "title": "Program progress",
+    "description": "Return Tonal program progress and completion analytics.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "status": {
+          "type": "string",
+          "enum": [
+            "not_started",
+            "in_progress",
+            "completed"
+          ],
+          "description": "Filter by status enum: not_started, in_progress, or completed."
+        },
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 200,
+          "default": 50
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Program progress"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_training_insights",
+    "title": "Training insights",
+    "description": "Return compact training insights derived from workout frequency, movement volume, completion, and effort patterns.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "limit": {
+          "type": "integer",
+          "exclusiveMinimum": 0,
+          "maximum": 25,
+          "default": 10
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Training insights"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_effort_analysis",
+    "title": "Effort analysis",
+    "description": "Summarize Tonal-exclusive effort metrics by exact movement name: struggling score, reps in reserve, range of motion, peak power, and time under tension.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "start_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-01."
+        },
+        "end_date": {
+          "type": "string",
+          "description": "Inclusive ISO date in YYYY-MM-DD format, for example 2026-01-31."
+        },
+        "movement_name": {
+          "type": "string",
+          "minLength": 1,
+          "description": "Exact movement name, case-insensitive. Partial names are not matched. Empty strings are rejected."
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Effort analysis"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_data_freshness",
+    "title": "Data freshness",
+    "description": "Return latest upload timestamp, last workout date, workout count, Agent Access status (subscription_status is free_trial during the free trial, and subscription_current_period_end is then when the trial ends), auth_mode, and live_tonal. auth_mode is bearer for API-key calls or connector for signed connector URLs. live_tonal is connected when re:tone keeps this data current from Tonal; otherwise the message says how the person can connect.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": false,
+      "title": "Data freshness"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "find_tonal_movements",
+    "title": "Find Tonal movements",
+    "description": "Search Tonal's exercise library by name, muscle group or accessory. Returns exact movement names for building workouts, whether each is counted in reps or seconds, whether reps are per side, and which training modes it supports.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "query": {
+          "type": "string",
+          "maxLength": 100,
+          "description": "Words in the movement name, for example bench or lat pulldown."
+        },
+        "muscle_group": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "For example Chest, Back, Quads or Biceps."
+        },
+        "accessory": {
+          "type": "string",
+          "maxLength": 60,
+          "description": "For example Smart Bar, Handles or Rope."
+        },
+        "limit": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 30
+        }
+      },
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Find Tonal movements"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "estimate_tonal_workout",
+    "title": "Estimate a Tonal workout",
+    "description": "Check a workout against Tonal without saving it: Tonal's estimated length, the set count, and how any weight_lb targets convert to Tonal percentages. Takes the same blocks as create_tonal_workout.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exercises": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "movement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "Exact Tonal movement name, as returned by find_tonal_movements."
+                    },
+                    "sets": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10,
+                      "description": "Number of identical sets. Leave out when set_details is given."
+                    },
+                    "reps": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                    },
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 5,
+                      "maximum": 600,
+                      "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                    },
+                    "weight_lb": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                    },
+                    "weight_percent": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                    },
+                    "warm_up": {
+                      "type": "boolean",
+                      "description": "Mark as a warm-up set."
+                    },
+                    "drop_set": {
+                      "type": "boolean"
+                    },
+                    "spotter": {
+                      "type": "boolean"
+                    },
+                    "eccentric": {
+                      "type": "boolean"
+                    },
+                    "chains": {
+                      "type": "boolean"
+                    },
+                    "burnout": {
+                      "type": "boolean"
+                    },
+                    "set_details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "reps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                          },
+                          "seconds": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 600,
+                            "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                          },
+                          "weight_lb": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 500,
+                            "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                          },
+                          "weight_percent": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                          },
+                          "warm_up": {
+                            "type": "boolean",
+                            "description": "Mark as a warm-up set."
+                          },
+                          "drop_set": {
+                            "type": "boolean"
+                          },
+                          "spotter": {
+                            "type": "boolean"
+                          },
+                          "eccentric": {
+                            "type": "boolean"
+                          },
+                          "chains": {
+                            "type": "boolean"
+                          },
+                          "burnout": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "description": "One entry per set when sets differ, such as a warm-up then working sets. Each entry overrides the exercise-level values."
+                    }
+                  },
+                  "required": [
+                    "movement"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 6,
+                "description": "One exercise is straight sets. Two or more alternate round by round, which is how Tonal runs supersets and circuits."
+              }
+            },
+            "required": [
+              "exercises"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 15,
+          "description": "Blocks in order. At most 120 sets in total."
+        }
+      },
+      "required": [
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Estimate a Tonal workout"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "create_tonal_workout",
+    "title": "Save a custom workout to Tonal",
+    "description": "Save a custom workout to the person's Tonal account, where it appears under Custom Workouts, and optionally add it to their Tonal calendar. Only works if the person turned on workout creation in re:tone. Show them the workout and get their go-ahead first. Use exact names from find_tonal_movements. Each call creates a new workout, so do not repeat a successful call. Tonal's calendar follows UTC dates. Remind the person to review the workout before doing it.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "Short name shown on Tonal, for example \"Upper Body Strength\"."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exercises": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "movement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "Exact Tonal movement name, as returned by find_tonal_movements."
+                    },
+                    "sets": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10,
+                      "description": "Number of identical sets. Leave out when set_details is given."
+                    },
+                    "reps": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                    },
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 5,
+                      "maximum": 600,
+                      "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                    },
+                    "weight_lb": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                    },
+                    "weight_percent": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                    },
+                    "warm_up": {
+                      "type": "boolean",
+                      "description": "Mark as a warm-up set."
+                    },
+                    "drop_set": {
+                      "type": "boolean"
+                    },
+                    "spotter": {
+                      "type": "boolean"
+                    },
+                    "eccentric": {
+                      "type": "boolean"
+                    },
+                    "chains": {
+                      "type": "boolean"
+                    },
+                    "burnout": {
+                      "type": "boolean"
+                    },
+                    "set_details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "reps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                          },
+                          "seconds": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 600,
+                            "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                          },
+                          "weight_lb": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 500,
+                            "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                          },
+                          "weight_percent": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                          },
+                          "warm_up": {
+                            "type": "boolean",
+                            "description": "Mark as a warm-up set."
+                          },
+                          "drop_set": {
+                            "type": "boolean"
+                          },
+                          "spotter": {
+                            "type": "boolean"
+                          },
+                          "eccentric": {
+                            "type": "boolean"
+                          },
+                          "chains": {
+                            "type": "boolean"
+                          },
+                          "burnout": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "description": "One entry per set when sets differ, such as a warm-up then working sets. Each entry overrides the exercise-level values."
+                    }
+                  },
+                  "required": [
+                    "movement"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 6,
+                "description": "One exercise is straight sets. Two or more alternate round by round, which is how Tonal runs supersets and circuits."
+              }
+            },
+            "required": [
+              "exercises"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 15,
+          "description": "Blocks in order. At most 120 sets in total."
+        },
+        "schedule_dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "description": "Dates (YYYY-MM-DD) to add the workout to the Tonal calendar. Tonal's calendar follows UTC, so it rejects dates before today's UTC date."
+        }
+      },
+      "required": [
+        "title",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "title": "Save a custom workout to Tonal"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "list_tonal_custom_workouts",
+    "title": "List Tonal custom workouts",
+    "description": "List the custom workouts saved on the person's Tonal account, newest first, with their workout_id. created_by_retone is true for workouts re:tone saved; only those can be changed, deleted or taken off the calendar here.",
+    "inputSchema": {
+      "$schema": "http://json-schema.org/draft-07/schema#",
+      "type": "object",
+      "properties": {}
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "List Tonal custom workouts"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "get_tonal_custom_workout",
+    "title": "Show a Tonal custom workout",
+    "description": "Show one custom workout's exercises and sets, in the same blocks format update_tonal_workout takes. Loads are shown as weight_percent, which is how Tonal stores them. Use this before changing a workout.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workout_id from list_tonal_custom_workouts or create_tonal_workout."
+        }
+      },
+      "required": [
+        "workout_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": true,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Show a Tonal custom workout"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "update_tonal_workout",
+    "title": "Change a Tonal custom workout",
+    "description": "Replace the exercises, and optionally the title, of a custom workout re:tone saved (created_by_retone true in list_tonal_custom_workouts). Other workouts are refused. Send the complete new list of blocks, not just the changes: get_tonal_custom_workout shows the current ones. The workout keeps its ID and calendar dates. Same rules as create_tonal_workout: exact movement names, and weight_lb is capped at Tonal's own suggestion. Only works if the person turned on workout creation in re:tone. Show the person the changed workout and get their go-ahead first.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workout_id from list_tonal_custom_workouts or create_tonal_workout."
+        },
+        "title": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 60,
+          "description": "New title. Leave out to keep the current one."
+        },
+        "blocks": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "exercises": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "movement": {
+                      "type": "string",
+                      "minLength": 1,
+                      "maxLength": 100,
+                      "description": "Exact Tonal movement name, as returned by find_tonal_movements."
+                    },
+                    "sets": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 10,
+                      "description": "Number of identical sets. Leave out when set_details is given."
+                    },
+                    "reps": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                    },
+                    "seconds": {
+                      "type": "integer",
+                      "minimum": 5,
+                      "maximum": 600,
+                      "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                    },
+                    "weight_lb": {
+                      "type": "number",
+                      "exclusiveMinimum": 0,
+                      "maximum": 500,
+                      "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                    },
+                    "weight_percent": {
+                      "type": "integer",
+                      "minimum": 1,
+                      "maximum": 100,
+                      "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                    },
+                    "warm_up": {
+                      "type": "boolean",
+                      "description": "Mark as a warm-up set."
+                    },
+                    "drop_set": {
+                      "type": "boolean"
+                    },
+                    "spotter": {
+                      "type": "boolean"
+                    },
+                    "eccentric": {
+                      "type": "boolean"
+                    },
+                    "chains": {
+                      "type": "boolean"
+                    },
+                    "burnout": {
+                      "type": "boolean"
+                    },
+                    "set_details": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "properties": {
+                          "reps": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Reps per set for movements counted in reps. For movements with reps_are_per_side, this is reps per side. Defaults to 10."
+                          },
+                          "seconds": {
+                            "type": "integer",
+                            "minimum": 5,
+                            "maximum": 600,
+                            "description": "Seconds per set for movements counted in seconds. Defaults to 30."
+                          },
+                          "weight_lb": {
+                            "type": "number",
+                            "exclusiveMinimum": 0,
+                            "maximum": 500,
+                            "description": "Target load in pounds. re:tone converts it to a percentage of Tonal's own suggested weight for this person at the same reps, using their history; at most 100% of that suggestion. Leave both weights out to use Tonal's suggestion."
+                          },
+                          "weight_percent": {
+                            "type": "integer",
+                            "minimum": 1,
+                            "maximum": 100,
+                            "description": "Load as a percentage of Tonal's suggested weight, for example 50-60 for warm-ups. Use instead of weight_lb."
+                          },
+                          "warm_up": {
+                            "type": "boolean",
+                            "description": "Mark as a warm-up set."
+                          },
+                          "drop_set": {
+                            "type": "boolean"
+                          },
+                          "spotter": {
+                            "type": "boolean"
+                          },
+                          "eccentric": {
+                            "type": "boolean"
+                          },
+                          "chains": {
+                            "type": "boolean"
+                          },
+                          "burnout": {
+                            "type": "boolean"
+                          }
+                        },
+                        "additionalProperties": false
+                      },
+                      "minItems": 1,
+                      "maxItems": 10,
+                      "description": "One entry per set when sets differ, such as a warm-up then working sets. Each entry overrides the exercise-level values."
+                    }
+                  },
+                  "required": [
+                    "movement"
+                  ],
+                  "additionalProperties": false
+                },
+                "minItems": 1,
+                "maxItems": 6,
+                "description": "One exercise is straight sets. Two or more alternate round by round, which is how Tonal runs supersets and circuits."
+              }
+            },
+            "required": [
+              "exercises"
+            ],
+            "additionalProperties": false
+          },
+          "minItems": 1,
+          "maxItems": 15,
+          "description": "Blocks in order. At most 120 sets in total."
+        }
+      },
+      "required": [
+        "workout_id",
+        "blocks"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Change a Tonal custom workout"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "delete_tonal_workout",
+    "title": "Delete a Tonal custom workout",
+    "description": "Delete a custom workout re:tone saved (created_by_retone true in list_tonal_custom_workouts) from the person's Tonal, and take it off their upcoming Tonal calendar. Other workouts are refused. Takes two calls. First call it without confirmation_code: nothing is deleted, and it returns the workout, its upcoming calendar dates and a confirmation_code. Tell the person exactly what will be deleted and wait for a clear yes in their own words. Only then call again with the same workout_id and the confirmation_code, which expires after 10 minutes. Never pass a code the person has not confirmed.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workout_id from list_tonal_custom_workouts or create_tonal_workout."
+        },
+        "confirmation_code": {
+          "type": "string",
+          "maxLength": 40,
+          "description": "From the first delete_tonal_workout call, sent only after the person confirms."
+        }
+      },
+      "required": [
+        "workout_id"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": false,
+      "openWorldHint": true,
+      "title": "Delete a Tonal custom workout"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "unschedule_tonal_workout",
+    "title": "Take a workout off the Tonal calendar",
+    "description": "Take a workout re:tone saved (created_by_retone true in list_tonal_custom_workouts) off the person's Tonal calendar on one or more dates. The workout itself is kept. Other workouts' calendar entries are refused. To move a workout with created_by_retone true, schedule it on the new date and take it off the old one; for any other workout, ask the person to move it in the Tonal app. Only works if the person turned on workout creation in re:tone. Tonal's calendar follows UTC dates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workout_id from list_tonal_custom_workouts or create_tonal_workout."
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "description": "Dates in YYYY-MM-DD format, from today's UTC date onward."
+        }
+      },
+      "required": [
+        "workout_id",
+        "dates"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": true,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Take a workout off the Tonal calendar"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  },
+  {
+    "name": "schedule_tonal_workout",
+    "title": "Add a workout to the Tonal calendar",
+    "description": "Add an existing Tonal workout to the person's Tonal calendar on one or more dates. Dates it is already on are skipped. Only works if the person turned on workout creation in re:tone. Tonal's calendar follows UTC dates.",
+    "inputSchema": {
+      "type": "object",
+      "properties": {
+        "workout_id": {
+          "type": "string",
+          "format": "uuid",
+          "description": "workout_id from list_tonal_custom_workouts or create_tonal_workout."
+        },
+        "dates": {
+          "type": "array",
+          "items": {
+            "type": "string",
+            "pattern": "^\\d{4}-\\d{2}-\\d{2}$"
+          },
+          "minItems": 1,
+          "maxItems": 7,
+          "description": "Dates in YYYY-MM-DD format."
+        }
+      },
+      "required": [
+        "workout_id",
+        "dates"
+      ],
+      "additionalProperties": false,
+      "$schema": "http://json-schema.org/draft-07/schema#"
+    },
+    "annotations": {
+      "readOnlyHint": false,
+      "destructiveHint": false,
+      "idempotentHint": true,
+      "openWorldHint": true,
+      "title": "Add a workout to the Tonal calendar"
+    },
+    "execution": {
+      "taskSupport": "forbidden"
+    }
+  }
+]

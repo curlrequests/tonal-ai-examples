@@ -1,0 +1,28 @@
+{
+  "tool": "create_tonal_workout",
+  "note": "Example request in the server's published input format (see tools.json). Not run against a real account. Movement names are exact Tonal names; find them with find_tonal_movements.",
+  "arguments": {
+    "title": "Upper Body 30",
+    "blocks": [
+      {
+        "exercises": [
+          { "movement": "Barbell Bench Press", "sets": 1, "reps": 10, "weight_percent": 55, "warm_up": true },
+          { "movement": "Barbell Bench Press", "sets": 3, "reps": 8 },
+          { "movement": "Barbell Bent Over Row", "sets": 3, "reps": 10 }
+        ]
+      },
+      {
+        "exercises": [
+          { "movement": "Seated Overhead Press", "sets": 3, "reps": 10, "eccentric": true },
+          { "movement": "Incline Chest Fly", "sets": 3, "reps": 12 }
+        ]
+      },
+      {
+        "exercises": [
+          { "movement": "Triceps Extension", "sets": 2, "reps": 12, "burnout": true }
+        ]
+      }
+    ],
+    "schedule_dates": ["2027-01-07"]
+  }
+}

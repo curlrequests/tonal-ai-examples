@@ -1,0 +1,158 @@
+{
+  "tool": "get_movement_progression",
+  "arguments": {
+    "movement_name": "Barbell Bench Press",
+    "limit": 8,
+    "order": "asc"
+  },
+  "result": {
+    "rows": [
+      {
+        "workout_id": "demo-workout-84",
+        "date": "2026-11-12T18:59:06.839Z",
+        "workout_name": "Upper Body Push",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 3796,
+        "reps": 42,
+        "set_count": 5,
+        "max_prescribed_weight": 48,
+        "max_intra_set_weight": 48,
+        "max_one_rep_max": 63.0,
+        "one_rep_max_delta": -1.4
+      },
+      {
+        "workout_id": "demo-workout-87",
+        "date": "2026-11-15T18:59:06.839Z",
+        "workout_name": "Full Body Power",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 3738,
+        "reps": 40,
+        "set_count": 5,
+        "max_prescribed_weight": 48,
+        "max_intra_set_weight": 48,
+        "max_one_rep_max": 67.2,
+        "one_rep_max_delta": 4.2
+      },
+      {
+        "workout_id": "demo-workout-89",
+        "date": "2026-11-17T18:59:06.839Z",
+        "workout_name": "Chest & Back",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 3974,
+        "reps": 44,
+        "set_count": 5,
+        "max_prescribed_weight": 47,
+        "max_intra_set_weight": 47,
+        "max_one_rep_max": 61.1,
+        "one_rep_max_delta": -6.1
+      },
+      {
+        "workout_id": "demo-workout-90",
+        "date": "2026-11-18T18:59:06.839Z",
+        "workout_name": "Upper Body Push",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 4704,
+        "reps": 46,
+        "set_count": 4,
+        "max_prescribed_weight": 53,
+        "max_intra_set_weight": 53,
+        "max_one_rep_max": 74.2,
+        "one_rep_max_delta": 13.1
+      },
+      {
+        "workout_id": "demo-workout-93",
+        "date": "2026-11-30T18:59:06.839Z",
+        "workout_name": "Full Body Power",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 3674,
+        "reps": 40,
+        "set_count": 4,
+        "max_prescribed_weight": 47,
+        "max_intra_set_weight": 47,
+        "max_one_rep_max": 64.23,
+        "one_rep_max_delta": -9.97
+      },
+      {
+        "workout_id": "demo-workout-95",
+        "date": "2026-12-07T18:59:06.839Z",
+        "workout_name": "Chest & Back",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 4530,
+        "reps": 48,
+        "set_count": 5,
+        "max_prescribed_weight": 50,
+        "max_intra_set_weight": 50,
+        "max_one_rep_max": 68.6,
+        "one_rep_max_delta": 4.37
+      },
+      {
+        "workout_id": "demo-workout-96",
+        "date": "2026-12-08T18:59:06.839Z",
+        "workout_name": "Upper Body Push",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 3792,
+        "reps": 39,
+        "set_count": 4,
+        "max_prescribed_weight": 52,
+        "max_intra_set_weight": 52,
+        "max_one_rep_max": 68.33,
+        "one_rep_max_delta": -0.27
+      },
+      {
+        "workout_id": "demo-workout-99",
+        "date": "2026-12-11T18:59:06.839Z",
+        "workout_name": "Full Body Power",
+        "movement": "Barbell Bench Press",
+        "muscle_groups": [
+          "Chest",
+          "Triceps"
+        ],
+        "accessory": "Bar",
+        "volume": 2378,
+        "reps": 25,
+        "set_count": 3,
+        "max_prescribed_weight": 50,
+        "max_intra_set_weight": 50,
+        "max_one_rep_max": 64.23,
+        "one_rep_max_delta": -4.1
+      }
+    ],
+    "row_count": 8,
+    "message": null
+  }
+}
